@@ -594,7 +594,7 @@ def create_notebook(dataset_name):
     )
     cloud_optimised_format = dataset_config.get("cloud_optimised_format")
     metadata_uuid = dataset_config.get("metadata_uuid", "")
-    metadata_url = f"[in the AODN metadata catalogue](https://catalogue-imos.aodn.org.au/geonetwork/srv/eng/catalog.search#/metadata/{metadata_uuid})"
+    metadata_url = f"[in the AODN metadata catalogue](https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/{metadata_uuid})"
     notebook_url = f"[GitHub](https://github.com/aodn/aodn_cloud_optimised/tree/main/notebooks/{dataset_name}.ipynb)"
 
     if not os.path.exists(notebook_path):

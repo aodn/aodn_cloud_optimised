@@ -138,7 +138,7 @@
   "aws_opendata_registry": {
     "Name": "Satellite - Ocean Colour - Bio-Optical Database - backscattering",
     "Description": "Spectral backscattering coefficients from the Bio-Optical Database of Australian Waters (BODBAW) programme. Data collected at discrete depth profiles across multiple field campaigns around Australia. Variables include corrected (bb_corr) and uncorrected (bb_uncorr) volume total backwards scattering coefficients at up to 6 wavelengths. Data are in long format with one row per (observation, wavelength) combination.",
-    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/eng/catalog.search#/metadata/97b9fe73-ee44-437f-b2ae-5b8613f81042",
+    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/97b9fe73-ee44-437f-b2ae-5b8613f81042",
     "Contact": "info@aodn.org.au",
     "ManagedBy": "AODN",
     "UpdateFrequency": "As Needed",
