@@ -197,7 +197,7 @@
   "aws_opendata_registry": {
     "Name": "Satellite - Sea surface temperature - Level 3 - Multi sensor - 1 day - Day and night time - Southern Ocean",
     "Description": "FILL UP MANUALLY - CHECK DOCUMENTATION",
-    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/eng/catalog.search#/metadata/4a136fc6-3ac7-4af1-870f-f5827d6dfcb4",
+    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/4a136fc6-3ac7-4af1-870f-f5827d6dfcb4",
     "Contact": "info@aodn.org.au",
     "ManagedBy": "AODN",
     "UpdateFrequency": "As Needed",

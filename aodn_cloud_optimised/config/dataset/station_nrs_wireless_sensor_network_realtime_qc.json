@@ -1222,7 +1222,7 @@
   "aws_opendata_registry": {
     "Name": "National Mooring Network - National Reference Stations - Darwin and Yongala -  Real time",
     "Description": "This collection includes observations transmitted in near real-time from the National Reference Station moorings near Darwin, in the Northern Territory (NRSDAR), and near the Yongala Wreck, in the central Great Barrier Reef (NRSYON). The observations include meteorological parameters, radiation at the surface, waves, currents, and physical and biogeochemical properties of sea water. The National Reference Station network is designed to provide baseline information, at timescales relevant to human response, that is required to understand how large-scale, long-term change and variability in the global ocean are affecting the ecosystems of Australia's coastal seas. The stations are operated by the National Mooring Network (formerly known as the Australian National Mooring Network (ANMN)), a facility of the Integrated Marine Observing System (IMOS).",
-    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/eng/catalog.search#/metadata/006bb7dc-860b-4b89-bf4c-6bd930bd35b7",
+    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/006bb7dc-860b-4b89-bf4c-6bd930bd35b7",
     "Contact": "info@aodn.org.au",
     "ManagedBy": "AODN",
     "UpdateFrequency": "As Needed",
