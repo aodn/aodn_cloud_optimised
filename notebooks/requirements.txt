@@ -580,7 +580,7 @@ seaborn==0.13.2
     # via aodn-cloud-optimised
 send2trash==2.1.0
     # via jupyter-server
-setuptools==80.9.0
+setuptools==84.1.0
     # via
     #   ipython
     #   jupyterlab
