@@ -430,7 +430,7 @@ pandocfilters==1.5.1
     # via nbconvert
 papermill==2.7.0
     # via aodn-cloud-optimised
-paramiko==4.0.0
+paramiko==5.0.0
     # via
     #   coiled
     #   fabric
