@@ -200,7 +200,7 @@ matplotlib-inline==0.2.1
     # via ipython
 mdurl==0.1.2
     # via markdown-it-py
-msgpack==1.1.2
+msgpack==1.2.3
     # via distributed
 multidict==6.7.0
     # via
