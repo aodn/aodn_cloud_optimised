@@ -2831,9 +2831,7 @@ class GenericHandler(CommonHandler):
 
             if self.scheduler:
                 # Dask tasks will use the resources given
-                with annotate(
-                    resources=getattr(self.scheduler, "resources", None) or {}
-                ):
+                with annotate(**self.scheduler.annotations):
                     self.publish_cloud_optimised_fileset_batch(s3_file_uri_list)
             else:
                 self.publish_cloud_optimised_fileset_batch(s3_file_uri_list)
