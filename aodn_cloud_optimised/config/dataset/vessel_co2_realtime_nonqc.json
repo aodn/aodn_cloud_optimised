@@ -10,12 +10,15 @@
         "filter": [
           ".*\\.nc$"
         ],
-        "year_range": [
-          2022,
-          2023,
-          2024,
-          2026
-        ]
+        "year_range": []
+      },
+      {
+        "type": "files",
+        "s3_uri": "s3://imos-data/IMOS/SOOP/SOOP-CO2/FASB_Astrolabe/REALTIME/",
+        "filter": [
+          ".*\\.nc$"
+        ],
+        "year_range": []
       }
     ],
     "cluster": {
