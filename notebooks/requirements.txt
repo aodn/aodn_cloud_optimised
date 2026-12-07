@@ -335,7 +335,7 @@ mistune==3.2.0
     # via nbconvert
 msgpack==1.1.2
     # via distributed
-multidict==6.7.0
+multidict==6.9.1
     # via
     #   aiobotocore
     #   aiohttp
