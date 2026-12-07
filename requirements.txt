@@ -117,7 +117,7 @@ fabric==3.2.2
     # via coiled
 fasteners==0.20 ; sys_platform != 'emscripten'
     # via zarr
-filelock==3.20.1
+filelock==4.3.0
     # via coiled
 frozenlist==1.8.0
     # via
