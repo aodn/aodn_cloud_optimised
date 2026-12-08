@@ -78,7 +78,7 @@ repos:
       # Ignored advisories: pyarrow<23 (needs numpy>=2) and soupsieve (needs python>=3.11.5)
       - id: uv-upgrade-audit
         name: uv upgrade, export requirements and audit (manual)
-        entry: bash -c 'uv lock --upgrade && uv sync && uv export --no-dev --no-hashes --no-emit-project -o requirements.txt && uv export --no-dev --no-hashes --no-emit-project --extra notebooks -o notebooks/requirements.txt && uv audit --ignore PYSEC-2026-113 --ignore GHSA-7g44-g9rc-x53w --ignore GHSA-6655-6qjp-jx7x --ignore GHSA-mmhr-3c5m-f64f'
+        entry: bash -c 'uv lock --upgrade && uv export --no-dev --no-hashes --no-emit-project -o requirements.txt && uv export --no-dev --no-hashes --no-emit-project --extra notebooks -o notebooks/requirements.txt && uv audit --ignore PYSEC-2026-113 --ignore GHSA-7g44-g9rc-x53w --ignore GHSA-6655-6qjp-jx7x --ignore GHSA-mmhr-3c5m-f64f'
         language: system
         stages: [manual]
         pass_filenames: false
