@@ -33,8 +33,9 @@ dependencies = [
   # pyarrow>=23 requires numpy>=2 at runtime (not declared in its metadata), we pin numpy<2
   "pyarrow<23",
   "rechunker>=0.5.2",
-  "s3fs>=2025.12.0",
-  "fsspec>=2025.12.0",
+  # s3fs>=2026.6.0 breaks test_zarr_nc_acorn_turq_handler (UCUR read back as all NaN)
+  "s3fs>=2025.12.0,<2026.6.0",
+  "fsspec>=2025.12.0,<2026.6.0",
   "shapely>=2.0.4",
   # Versions post 2025.6.1 are broken because of https://github.com/pydata/xarray/issues/10712.
   # Forced to create a custom fork with the changes from Joseph (see issue 10501).
