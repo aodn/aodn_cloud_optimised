@@ -446,7 +446,7 @@ pillow==13.0.0
     # via
     #   bokeh
     #   matplotlib
-pip==25.3
+pip==26.2
     # via coiled
 pip-requirements-parser==32.0.1
     # via coiled
