@@ -50,7 +50,7 @@ bcrypt==5.0.0
     # via paramiko
 beautifulsoup4==4.14.3
     # via nbconvert
-bleach==6.3.0
+bleach==6.4.0
     # via nbconvert
 bokeh==3.8.1
     # via dask
