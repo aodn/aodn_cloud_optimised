@@ -476,7 +476,7 @@ ptyprocess==0.7.0 ; os_name != 'nt' or sys_platform != 'win32'
     # via
     #   pexpect
     #   terminado
-pyarrow==22.0.0
+pyarrow==23.0.1
     # via aodn-cloud-optimised
 pycparser==2.23 ; implementation_name != 'PyPy'
     # via cffi
