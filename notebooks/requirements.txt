@@ -361,7 +361,7 @@ nest-asyncio==1.6.0
     # via ipykernel
 netcdf4==1.6.5
     # via aodn-cloud-optimised
-notebook==7.5.5
+notebook==7.6.3
     # via aodn-cloud-optimised
 notebook-shim==0.2.4
     # via
