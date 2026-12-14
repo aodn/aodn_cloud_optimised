@@ -62,6 +62,62 @@
           "_FillValue": ""
         }
       },
+      "RECORDER_serial_number": {
+        "source": "@variable_attribute:RECORDER.RECORDER_serial_number",
+        "schema": {
+          "type": "string",
+          "units": "1",
+          "_FillValue": ""
+        }
+      },
+      "RECORDER_software_version": {
+        "source": "@variable_attribute:RECORDER.RECORDER_software_version",
+        "schema": {
+          "type": "string",
+          "units": "1",
+          "_FillValue": ""
+        }
+      },
+      "RECORDER_firmware_version": {
+        "source": "@variable_attribute:RECORDER.RECORDER_firmware_version",
+        "schema": {
+          "type": "string",
+          "units": "1",
+          "_FillValue": ""
+        }
+      },
+      "RECORDER_hardware_version": {
+        "source": "@variable_attribute:RECORDER.RECORDER_hardware_version",
+        "schema": {
+          "type": "string",
+          "units": "1",
+          "_FillValue": ""
+        }
+      },
+      "RECORDER_GUI_version": {
+        "source": "@variable_attribute:RECORDER.RECORDER_GUI_version",
+        "schema": {
+          "type": "string",
+          "units": "1",
+          "_FillValue": ""
+        }
+      },
+      "timestamp": {
+        "source": "@partitioning:time_extent",
+        "schema": {
+          "type": "int64",
+          "units": "1",
+          "long_name": "Partition timestamp"
+        }
+      },
+      "polygon": {
+        "source": "@partitioning:spatial_extent",
+        "schema": {
+          "type": "string",
+          "units": "1",
+          "long_name": "Spatial partition polygon"
+        }
+      },
       "Platform_code": {
         "source": "@variable_attribute:Ship.Platform_code",
         "schema": {
@@ -196,62 +252,6 @@
           "type": "string",
           "units": "1",
           "_FillValue": ""
-        }
-      },
-      "RECORDER_serial_number": {
-        "source": "@variable_attribute:RECORDER.RECORDER_serial_number",
-        "schema": {
-          "type": "string",
-          "units": "1",
-          "_FillValue": ""
-        }
-      },
-      "RECORDER_software_version": {
-        "source": "@variable_attribute:RECORDER.RECORDER_software_version",
-        "schema": {
-          "type": "string",
-          "units": "1",
-          "_FillValue": ""
-        }
-      },
-      "RECORDER_firmware_version": {
-        "source": "@variable_attribute:RECORDER.RECORDER_firmware_version",
-        "schema": {
-          "type": "string",
-          "units": "1",
-          "_FillValue": ""
-        }
-      },
-      "RECORDER_hardware_version": {
-        "source": "@variable_attribute:RECORDER.RECORDER_hardware_version",
-        "schema": {
-          "type": "string",
-          "units": "1",
-          "_FillValue": ""
-        }
-      },
-      "RECORDER_GUI_version": {
-        "source": "@variable_attribute:RECORDER.RECORDER_GUI_version",
-        "schema": {
-          "type": "string",
-          "units": "1",
-          "_FillValue": ""
-        }
-      },
-      "timestamp": {
-        "source": "@partitioning:time_extent",
-        "schema": {
-          "type": "int64",
-          "units": "1",
-          "long_name": "Partition timestamp"
-        }
-      },
-      "polygon": {
-        "source": "@partitioning:spatial_extent",
-        "schema": {
-          "type": "string",
-          "units": "1",
-          "long_name": "Spatial partition polygon"
         }
       }
     },
@@ -630,64 +630,6 @@
       "coordinates": "TIME LATITUDE LONGITUDE DEPTH",
       "long_name": "RECORDER_sample_time",
       "standard_name": "time"
-    },
-    "HISTORY_INSTITUTION": {
-      "type": "string",
-      "long_name": "Institution_which_performed_qc_action"
-    },
-    "HISTORY_SOFTWARE": {
-      "type": "string",
-      "long_name": "Name_of_software_which_performed_qc_action"
-    },
-    "HISTORY_SOFTWARE_RELEASE": {
-      "type": "string",
-      "long_name": "Version_of_software_which_performed_qc_action"
-    },
-    "HISTORY_DATE": {
-      "type": "timestamp[ns]",
-      "long_name": "Date_qc_history_record_created",
-      "calendar": "gregorian",
-      "units": "days since 1950-01-01 00:00:00 UTC",
-      "valid_max": 90000.0,
-      "valid_min": 0.0
-    },
-    "HISTORY_PARAMETER": {
-      "type": "string",
-      "long_name": "Parameter_that_qc_action_applied_to"
-    },
-    "HISTORY_START_DEPTH": {
-      "type": "float",
-      "long_name": "Shallowest_depth_qc_action_applied_to",
-      "units": "m",
-      "valid_max": 12000.0,
-      "valid_min": -5.0
-    },
-    "HISTORY_QC_CODE": {
-      "type": "string",
-      "ancillary_variables": "HISTORY_QC_CODE_VALUE",
-      "long_name": "QC_code_applied"
-    },
-    "HISTORY_QC_CODE_DESCRIPTION": {
-      "type": "string",
-      "long_name": "QC_code_description"
-    },
-    "HISTORY_QC_CODE_VALUE": {
-      "type": "int32",
-      "flag_meanings": "No_QC_performed Good_data Probably_good_data Bad_data_that_are_potentially_correctable Bad_data Value_changed Not_used Not_used Not_used Missing_value",
-      "flag_values": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9
-      ],
-      "long_name": "QC_code_value",
-      "quality_control_conventions": "IMOS standard flags"
     }
   },
   "aws_opendata_registry": {
