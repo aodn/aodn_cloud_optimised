@@ -487,7 +487,7 @@ ptyprocess==0.7.0 ; os_name != 'nt' or (sys_platform != 'emscripten' and sys_pla
     #   terminado
 pure-eval==0.2.4
     # via stack-data
-pyarrow==22.0.0
+pyarrow==23.0.1
     # via aodn-cloud-optimised
 pycparser==3.12 ; implementation_name != 'PyPy'
     # via cffi
