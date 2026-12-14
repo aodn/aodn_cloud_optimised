@@ -63,6 +63,13 @@
       "lat",
       "lon"
     ],
+    "skip_cftime_decode": [
+      "mosaic_age",
+      "mhwc",
+      "mcsc",
+      "dhdc",
+      "dhdc_mosaic"
+    ],
     "global_attributes": {
       "delete": [],
       "set": {}
@@ -181,15 +188,16 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "mosaic_age": {
-      "type": "int32",
+      "type": "float",
       "dims": [
         "time",
         "lat",
         "lon"
       ],
+      "units": "days",
       "long_name": "mosaic age",
-      "valid_min": 0.0,
-      "valid_max": 14.0,
+      "valid_min": 0,
+      "valid_max": 14,
       "comment": "Age of SST mosaic data at each grid cell",
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
@@ -200,11 +208,10 @@
         "lat",
         "lon"
       ],
-      "least_significant_digit": 3,
-      "long_name": "Marine Heat Wave Category",
+      "long_name": "Marine Heat Wave Category (14-day SST mosaic)",
       "valid_min": 0,
       "valid_max": 4,
-      "comment": "Marine heat wave category defined as per Hobday et al., 2018",
+      "comment": "Marine heat wave category defined as per Hobday et al. (2016, 2018), calculated from the 14-day SST mosaic against the daily SSTAARS 90th and 50th percentile SST. An event is initiated after five consecutive days with SST above the 90th percentile and continues through up to two consecutive days with SST at or below the 90th percentile or no data; it ends on the third such day. A positive category is reported only on days when SST exceeds the 90th percentile during an active event. Value 0 indicates SST not above the 90th percentile on this day or no active event; use mhwc > 0 to identify an active event.",
       "flag_meanings": "none moderate strong severe extreme",
       "flag_values": [
         0,
@@ -222,10 +229,10 @@
         "lat",
         "lon"
       ],
-      "long_name": "Marine Cold Spell Category",
+      "long_name": "Marine Cold Spell Category (14-day SST mosaic)",
       "valid_min": 0,
       "valid_max": 4,
-      "comment": "Marine cold spell category defined as per Hobday et al., 2018",
+      "comment": "Marine cold spell category defined as per Hobday et al. (2016, 2018), calculated from the 14-day SST mosaic against the daily SSTAARS 10th and 50th percentile SST. An event is initiated after five consecutive days with SST below the 10th percentile and continues through up to two consecutive days with SST at or above the 10th percentile or no data; it ends on the third such day. A positive category is reported only on days when SST is below the 10th percentile during an active event. Value 0 indicates SST not below the 10th percentile on this day or no active event; use mcsc > 0 to identify an active event.",
       "flag_meanings": "none moderate strong severe extreme",
       "flag_values": [
         0,
@@ -236,46 +243,52 @@
       ],
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
-    "MHW_category_mosaic": {
+    "extremes": {
       "type": "float",
       "dims": [
         "time",
         "lat",
         "lon"
       ],
-      "long_name": "Mosaic Marine Heat Wave Category",
-      "valid_min": 0,
-      "valid_max": 4,
-      "comment": "Marine heat wave category defined as per Hobday et al., 2018 for 14 day SST Mosaic",
-      "flag_meanings": "none moderate strong severe extreme",
+      "long_name": "SST State Relative to Climatological Percentiles",
+      "valid_min": -1,
+      "valid_max": 2,
+      "comment": "State of the 14-day SST mosaic relative to the daily SSTAARS climatological percentiles, independent of event activation. Value -1 indicates SST below the 10th percentile, 0 SST from the 10th to the 90th percentile inclusive, 1 SST above the 90th percentile and 2 no data.",
+      "flag_meanings": "SST_below_10th_percentile between_10th_and_90th_percentiles SST_above_90th_percentile no_data",
       "flag_values": [
+        -1,
         0,
         1,
-        2,
-        3,
-        4
+        2
       ],
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
-    "MCS_category_mosaic": {
+    "mhwc": {
       "type": "float",
       "dims": [
         "time",
         "lat",
         "lon"
       ],
-      "long_name": "Mosaic Marine Cold Spell Category",
+      "long_name": "Marine Heat Wave Duration",
+      "units": "days",
       "valid_min": 0,
-      "valid_max": 4,
-      "comment": "Marine cold spell category defined as per Hobday et al., 2018 for 14 day SST Mosaic",
-      "flag_meanings": "none moderate strong severe extreme",
-      "flag_values": [
-        0,
-        1,
-        2,
-        3,
-        4
+      "valid_max": 32767,
+      "comment": "Number of days since the current marine heatwave event was initiated, including the four qualifying days before the initiation day: the counter starts at 5 on the fifth consecutive day above the 90th percentile and includes gap days. Value 0 indicates no active marine heatwave. Cells with no 14-day mosaic SST are set to the fill value.",
+      "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
+    },
+    "mcsc": {
+      "type": "float",
+      "dims": [
+        "time",
+        "lat",
+        "lon"
       ],
+      "long_name": "Marine Cold Spell Duration",
+      "units": "days",
+      "valid_min": 0,
+      "valid_max": 32767,
+      "comment": "Number of days since the current marine cold spell was initiated, including the four qualifying days before the initiation day: the counter starts at 5 on the fifth consecutive day below the 10th percentile and includes gap days. Value 0 indicates no active marine cold spell. Cells with no 14-day mosaic SST are set to the fill value.",
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "dhd": {
@@ -293,12 +306,13 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "dhdc": {
-      "type": "int32",
+      "type": "float",
       "dims": [
         "time",
         "lat",
         "lon"
       ],
+      "units": "days",
       "valid_min": 0,
       "valid_max": 600,
       "long_name": "Degree-Heating Days Counts",
@@ -320,12 +334,13 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "dhdc_mosaic": {
-      "type": "int32",
+      "type": "float",
       "dims": [
         "time",
         "lat",
         "lon"
       ],
+      "units": "days",
       "valid_min": 0,
       "valid_max": 600,
       "long_name": "Mosaic Degree-Heating Days Counts (14-Day SST mosaic, SSTAARS SSTA)",
