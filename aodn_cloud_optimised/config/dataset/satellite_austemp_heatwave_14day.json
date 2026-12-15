@@ -36,25 +36,25 @@
         "memory_limit": "28GB"
       }
     },
-    "batch_size": 30
+    "batch_size": 35
   },
   "metadata_uuid": "2ffccdad-1197-4e41-b412-a9033517cfb2",
   "schema_transformation": {
     "dimensions": {
       "time": {
         "name": "time",
-        "chunk": 5,
+        "chunk": 7,
         "rechunk": false,
         "append_dim": true
       },
       "latitude": {
         "name": "lat",
-        "chunk": 1000,
+        "chunk": 500,
         "size": 0
       },
       "longitude": {
         "name": "lon",
-        "chunk": 1300,
+        "chunk": 650,
         "size": 0
       }
     },
