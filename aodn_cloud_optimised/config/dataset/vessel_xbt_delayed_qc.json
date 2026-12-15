@@ -295,6 +295,60 @@
     }
   },
   "schema": {
+    "DEPTH_RAW": {
+      "type": "float",
+      "axis": "Z",
+      "coordinates": "TIME LATITUDE LONGITUDE DEPTH",
+      "long_name": "depth_raw",
+      "positive": "down",
+      "reference_datum": "sea surface",
+      "standard_name": "depth",
+      "units": "m",
+      "valid_max": 12000.0,
+      "valid_min": -5.0
+    },
+    "DEPTH_uncertainty": {
+      "type": "float",
+      "long_name": "depth uncertainty_estimate",
+      "reference_datum": "sea surface",
+      "standard_name": "depth standard_error",
+      "units": "m",
+      "valid_max": 12000.0,
+      "valid_min": -5.0
+    },
+    "DEPTH": {
+      "type": "float",
+      "ancillary_variables": "DEPTH_quality_control DEPTH_uncertainty",
+      "axis": "Z",
+      "long_name": "depth",
+      "positive": "down",
+      "reference_datum": "sea surface",
+      "standard_name": "depth",
+      "units": "m",
+      "valid_max": 12000.0,
+      "valid_min": -5.0
+    },
+    "DEPTH_quality_control": {
+      "type": "int32",
+      "flag_meanings": "No_QC_performed Good_data Probably_good_data Bad_data_that_are_potentially_correctable Bad_data Value_changed Not_used Not_used Not_used Missing_value",
+      "flag_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "long_name": "depth quality_flag",
+      "quality_control_conventions": "IMOS standard flags",
+      "standard_name": "depth status_flag",
+      "valid_max": 9,
+      "valid_min": 0
+    },
     "TIME": {
       "type": "timestamp[ns]",
       "ancillary_variables": "TIME_quality_control",
@@ -415,60 +469,6 @@
       "long_name": "longitude quality_flag",
       "quality_control_conventions": "IMOS standard flags",
       "standard_name": "longitude status_flag",
-      "valid_max": 9,
-      "valid_min": 0
-    },
-    "DEPTH_RAW": {
-      "type": "float",
-      "axis": "Z",
-      "coordinates": "TIME LATITUDE LONGITUDE DEPTH",
-      "long_name": "depth_raw",
-      "positive": "down",
-      "reference_datum": "sea surface",
-      "standard_name": "depth",
-      "units": "m",
-      "valid_max": 12000.0,
-      "valid_min": -5.0
-    },
-    "DEPTH_uncertainty": {
-      "type": "float",
-      "long_name": "depth uncertainty_estimate",
-      "reference_datum": "sea surface",
-      "standard_name": "depth standard_error",
-      "units": "m",
-      "valid_max": 12000.0,
-      "valid_min": -5.0
-    },
-    "DEPTH": {
-      "type": "float",
-      "ancillary_variables": "DEPTH_quality_control DEPTH_uncertainty",
-      "axis": "Z",
-      "long_name": "depth",
-      "positive": "down",
-      "reference_datum": "sea surface",
-      "standard_name": "depth",
-      "units": "m",
-      "valid_max": 12000.0,
-      "valid_min": -5.0
-    },
-    "DEPTH_quality_control": {
-      "type": "int32",
-      "flag_meanings": "No_QC_performed Good_data Probably_good_data Bad_data_that_are_potentially_correctable Bad_data Value_changed Not_used Not_used Not_used Missing_value",
-      "flag_values": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9
-      ],
-      "long_name": "depth quality_flag",
-      "quality_control_conventions": "IMOS standard flags",
-      "standard_name": "depth status_flag",
       "valid_max": 9,
       "valid_min": 0
     },
