@@ -273,7 +273,7 @@
   "aws_opendata_registry": {
     "Name": "IMOS - Satellite Remote Sensing - Ocean Colour - Ships of Opportunity - Radiometer Sub-Facility",
     "Description": "Calibrated DALEC Transect data The Dynamic above water radiance and irradiance collector (DALEC) is a radiometrically calibrated hyperspectral radiometer developed by In situ Marine Optics for autonomous ship based deployment. It contains three Zeiss UV-Vis enhanced spectroradiometers designed to measure near-simultaneous spectral upwelling radiance (Lu), downwelling radiance (Lsky) and downwelling irradiance (Ed). DALEC0001 is deployed on the foremast of the RV Southern Surveyor (VLHJ) and on the RV Solander. Spectra are collected during daylight hours when the ship is at sea subject to suitable sea conditions. Ancillary attitude data for the DALEC included in the dataset are pitch (degrees), pitch standard deviation (degrees), roll (degrees), roll standard deviation (degrees) and gear position (degrees from the bow). The dataset begins July 2011 and is on-going.",
-    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/eng/catalog.search#/metadata/28f8bfed-ca6a-472a-84e4-42563ce4df3f",
+    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/28f8bfed-ca6a-472a-84e4-42563ce4df3f",
     "Contact": "info@aodn.org.au",
     "ManagedBy": "AODN",
     "UpdateFrequency": "As Needed",

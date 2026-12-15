@@ -43,7 +43,7 @@
   "aws_opendata_registry": {
     "Name": "Satellite - Sea surface temperature - Level 3 - Single sensor - NOAA 19 - 1 day - Day time",
     "Description": "This is a single sensor, multiple swath SSTskin product for a single day-time period, derived using observations from the AVHRR instrument on the NOAA-XX satellites. It is provided as a 0.02deg x 0.02deg cylindrical equidistant projected map over the region 70\u00b0E to 170\u00b0W, 20\u00b0N to 70\u00b0S.  Only day time passes are included in the product. Each grid cell contains the 1 day average of all the highest available quality SSTs that overlap with that cell, weighted by the area of overlap. The diagram at https://help.aodn.org.au/satellite-data-product-information/ indicates where this product fits within the GHRSST suite of NOAA/AVHRR products.  Matchups with buoy SST observations (adjusted to skin depths) indicate typical 2014 biases of < 0.1 degC and standard deviations of 0.5 degC to 0.6 degC for NOAA-18 and NOAA-19.  Refer to the IMOS SST products web page at http://imos.org.au/sstproducts.html and Beggs et al. (2013) at http://imos.org.au/sstdata_references.html for further information.",
-    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/eng/catalog.search#/metadata/e6782131-821c-4237-b2a9-27c6aaa8608c",
+    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/e6782131-821c-4237-b2a9-27c6aaa8608c",
     "Contact": "info@aodn.org.au",
     "ManagedBy": "AODN",
     "UpdateFrequency": "As Needed",

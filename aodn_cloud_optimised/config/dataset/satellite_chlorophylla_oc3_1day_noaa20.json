@@ -34,7 +34,7 @@
   "aws_opendata_registry": {
     "Name": "Satellite - Ocean Colour -  NOAA20 - 1 day - Chlorophyll-a concentration (OC3 model)",
     "Description": "The NOAA20 satellite platform carries a VIIRS sensor that observes sunlight reflected from within the ocean surface layer at multiple wavelengths. These multi-spectral measurements are used to infer the concentration of chlorophyll-a (Chl-a), most typically due to phytoplankton, present in the water. \n\nThere are multiple retrieval algorithms for estimating Chl-a. These data use the OC3 method recommended by the NASA Ocean Biology Processing Group and implemented in the SeaDAS processing software l2gen. The OC3 algorithm is described at http://oceancolor.gsfc.nasa.gov/cms/atbd/chlor_a (and links therein).",
-    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/eng/catalog.search#/metadata/77f46a04-f07d-4968-a5f9-1da8df9706a7",
+    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/77f46a04-f07d-4968-a5f9-1da8df9706a7",
     "Contact": "info@aodn.org.au",
     "ManagedBy": "AODN",
     "UpdateFrequency": "As Needed",

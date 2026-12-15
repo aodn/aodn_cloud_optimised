@@ -43,7 +43,7 @@
   "aws_opendata_registry": {
     "Name": "Satellite - Sea surface temperature - Level 3 - Single sensor - SNPP - 1 day - Night time",
     "Description": "This is a single sensor, multiple swath SSTskin product for a single night-time period, derived using observations from the VIIRS instrument on the Suomi-NPP satellite. It is provided as a 0.02deg x 0.02deg cylindrical equidistant projected map over the region 70\u00b0E to 170\u00b0W, 20\u00b0N to 70\u00b0S. Only night time passes are included in the product. The quality level for each pixel was remapped using the original ACSPO VIIRS L3U quality levels and Sensor Specific Error Statistics (SSES), as described in Griffin et al. (2017) Appendix at http://imos.org.au/facilities/srs/sstproducts/sstdata0/sstdata-references/, before compositing single swaths from the sensor. Each grid cell contains the 1 night average of all the highest available quality SSTs that overlap with that cell, weighted by the area of overlap. Refer to the IMOS SST products web page at http://imos.org.au/sstproducts.html  for further information.",
-    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/eng/catalog.search#/metadata/a05817da-fdab-483a-a965-b26fe364ad7c",
+    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/a05817da-fdab-483a-a965-b26fe364ad7c",
     "Contact": "info@aodn.org.au",
     "ManagedBy": "AODN",
     "UpdateFrequency": "As Needed",

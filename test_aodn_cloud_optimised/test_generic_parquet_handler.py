@@ -65,10 +65,10 @@ TEST_FILE_PARQUET_SEABIRD_V1 = os.path.join(
 DUMMY_FILE = os.path.join(ROOT_DIR, "resources", "DUMMY.nan")
 DUMMY_NC_FILE = os.path.join(ROOT_DIR, "resources", "DUMMY.nc")
 TEST_CSV_FILE = os.path.join(
-    ROOT_DIR, "resources", "A69-1105-135_107799906_130722039.csv"
+    ROOT_DIR, "resources", "IMOS_ATF-ACOUSTIC_TAGID_A69-1105-11_110520933_128840427.csv"
 )
 DATASET_CONFIG_CSV_AATAMS_JSON = os.path.join(
-    ROOT_DIR, "resources", "animal_acoustic_tracking_delayed_qc.json"
+    ROOT_DIR, "resources", "animal_acoustic_tracking_delayed_detection_qc.json"
 )
 
 DATASET_CONFIG_NC_ANMN_JSON = os.path.join(
@@ -800,6 +800,40 @@ class TestGenericHandlerPostprocessLifecycle(unittest.TestCase):
 
         self.assertEqual(handler.postprocess.call_count, 2)
         handler.postprocess.assert_has_calls([call(ds_1), call(ds_2)])
+
+
+class TestToCloudOptimisedSchedulerDelegation(unittest.TestCase):
+    @staticmethod
+    def _build_handler():
+        # Bypass full __init__ (S3/cluster setup) to isolate to_cloud_optimised control flow.
+        handler = GenericHandler.__new__(GenericHandler)
+        handler.logger = MagicMock()
+        handler.clear_existing_data = False
+        handler.cloud_optimised_output_path = (
+            "s3://imos-data-lab-optimised/dummy.parquet"
+        )
+        handler.s3_client_opts_output = {}
+        handler.scheduler = MagicMock()
+        handler.to_cloud_optimised_batch = MagicMock()
+        handler.create_cluster = MagicMock()
+        return handler
+
+    def test_injected_scheduler_is_called_once_with_full_file_list(self):
+        handler = self._build_handler()
+        s3_file_uri_list = [
+            "s3://imos-data/file1.nc",
+            "s3://imos-data/file2.nc",
+            "s3://imos-data/file3.nc",
+        ]
+
+        handler.to_cloud_optimised(s3_file_uri_list)
+
+        handler.scheduler.schedule.assert_called_once_with(
+            handler=handler, files=s3_file_uri_list
+        )
+        handler.to_cloud_optimised_batch.assert_not_called()
+        handler.create_cluster.assert_not_called()
+        self.assertEqual(handler.s3_file_uri_list, s3_file_uri_list)
 
 
 if __name__ == "__main__":

@@ -34,7 +34,7 @@
   "aws_opendata_registry": {
     "Name": "Satellite - Ocean Colour -  SNPP - 1 day - Chlorophyll-a concentration (GSM model)",
     "Description": "The SNPP satellite platform carries a VIIRS sensor that observes sunlight reflected from within the ocean surface layer at multiple wavelengths. These multi-spectral measurements are used to infer the concentration of chlorophyll-a (Chl-a), most typically due to phytoplankton, present in the water. \n\nThere are multiple retrieval algorithms for estimating Chl-a. These data use the Garver-Siegel-Maritorena (GSM) method implemented in the SeaDAS processing software l2gen and described in \u201cChapter 11, and references therein, of IOCCG Report 5, 2006, (http://ioccg.org/wp-content/uploads/2015/10/ioccg-report-05.pdf).",
-    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/eng/catalog.search#/metadata/6447f562-9063-4879-8598-ca0b5c4e0175",
+    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/6447f562-9063-4879-8598-ca0b5c4e0175",
     "Contact": "info@aodn.org.au",
     "ManagedBy": "AODN",
     "UpdateFrequency": "As Needed",

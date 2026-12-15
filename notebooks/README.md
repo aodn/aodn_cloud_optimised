@@ -19,23 +19,23 @@ There are two supported ways to set up a local environment for running these not
 
 ---
 
-## Option 1 — Poetry (recommended if you already have the repository)
+## Option 1 — uv (recommended if you already have the repository)
 
-Requires [Poetry](https://python-poetry.org/) installed (version pinned in `.poetry-version`).
+Requires [uv](https://docs.astral.sh/uv/) installed.
 
 ```bash
 # Clone the repository
 git clone https://github.com/aodn/aodn_cloud_optimised.git
 cd aodn_cloud_optimised
 
-# Install the notebooks extra into a Poetry-managed virtual environment
+# Install the notebooks extra into a uv-managed virtual environment
 make notebooks
 ```
 
 Then start Jupyter:
 
 ```bash
-poetry run jupyter notebook --ip=0.0.0.0 --port=8888 notebooks/
+uv run jupyter notebook --ip=0.0.0.0 --port=8888 notebooks/
 ```
 
 ---
@@ -87,15 +87,23 @@ More information available [here](https://github.com/conda-forge/miniforge?tab=r
 - [aggregated_seagrass_nonqc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/aggregated_seagrass_nonqc.ipynb)
 - [amsa_vessel_tracking.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/amsa_vessel_tracking.ipynb)
 - [animal_acoustic_tracking_delayed_detection_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_acoustic_tracking_delayed_detection_qc.ipynb)
-- [animal_acoustic_tracking_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_acoustic_tracking_delayed_qc.ipynb)
 - [animal_acoustic_tracking_delayed_summarised_detection_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_acoustic_tracking_delayed_summarised_detection_qc.ipynb)
 - [animal_ctd_satellite_relay_tagging_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_ctd_satellite_relay_tagging_delayed_qc.ipynb)
+- [animal_satellite_relay_tagging_ctd_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_ctd_delayed_qc.ipynb)
 - [animal_satellite_relay_tagging_ctd_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_ctd_realtime_qc.ipynb)
+- [animal_satellite_relay_tagging_diag_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_diag_delayed_qc.ipynb)
 - [animal_satellite_relay_tagging_diag_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_diag_realtime_qc.ipynb)
+- [animal_satellite_relay_tagging_dive_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_dive_delayed_qc.ipynb)
 - [animal_satellite_relay_tagging_dive_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_dive_realtime_qc.ipynb)
+- [animal_satellite_relay_tagging_gps_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_gps_delayed_qc.ipynb)
+- [animal_satellite_relay_tagging_gps_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_gps_realtime_qc.ipynb)
+- [animal_satellite_relay_tagging_haulout_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_haulout_delayed_qc.ipynb)
 - [animal_satellite_relay_tagging_haulout_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_haulout_realtime_qc.ipynb)
+- [animal_satellite_relay_tagging_metadata_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_metadata_delayed_qc.ipynb)
 - [animal_satellite_relay_tagging_metadata_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_metadata_realtime_qc.ipynb)
+- [animal_satellite_relay_tagging_ssmoutputs_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_ssmoutputs_delayed_qc.ipynb)
 - [animal_satellite_relay_tagging_ssmoutputs_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_ssmoutputs_realtime_qc.ipynb)
+- [animal_satellite_relay_tagging_summary_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_summary_delayed_qc.ipynb)
 - [animal_satellite_relay_tagging_summary_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/animal_satellite_relay_tagging_summary_realtime_qc.ipynb)
 - [argo.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/argo.ipynb)
 - [autonomous_underwater_vehicle.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/autonomous_underwater_vehicle.ipynb)
@@ -111,13 +119,11 @@ More information available [here](https://github.com/conda-forge/miniforge?tab=r
 - [model_sea_level_anomaly_gridded_realtime.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/model_sea_level_anomaly_gridded_realtime.ipynb)
 - [mooring_acidification_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/mooring_acidification_delayed_qc.ipynb)
 - [mooring_acidification_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/mooring_acidification_realtime_qc.ipynb)
-- [mooring_ctd_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/mooring_ctd_delayed_qc.ipynb)
 - [mooring_estuarine_coastal_water_quality_monitoring_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/mooring_estuarine_coastal_water_quality_monitoring_realtime_qc.ipynb)
 - [mooring_hourly_timeseries_delayed_qc](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/mooring_hourly_timeseries_delayed_qc.ipynb)
 - [mooring_satellite_altimetry_calibration_validation.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/mooring_satellite_altimetry_calibration_validation.ipynb)
 - [mooring_southern_ocean_surface_fluxes_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/mooring_southern_ocean_surface_fluxes_realtime_qc.ipynb)
 - [mooring_southern_ocean_surface_properties_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/mooring_southern_ocean_surface_properties_realtime_qc.ipynb)
-- [mooring_temperature_logger_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/mooring_temperature_logger_delayed_qc.ipynb)
 - [mooring_timeseries_realtime_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/mooring_timeseries_realtime_qc.ipynb)
 - [mooring_wave_timeseries_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/mooring_wave_timeseries_delayed_qc.ipynb)
 - [ocean_glider_delayed_qc.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/ocean_glider_delayed_qc.ipynb)
@@ -182,6 +188,7 @@ More information available [here](https://github.com/conda-forge/miniforge?tab=r
 - [satellite_ghrsst_l3s_1day_nighttime_multi_sensor_australia.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/satellite_ghrsst_l3s_1day_nighttime_multi_sensor_australia.ipynb)
 - [satellite_ghrsst_l3s_1day_nighttime_single_sensor_australia.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/satellite_ghrsst_l3s_1day_nighttime_single_sensor_australia.ipynb)
 - [satellite_ghrsst_l3s_1month_daynighttime_multi_sensor_australia.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/satellite_ghrsst_l3s_1month_daynighttime_multi_sensor_australia.ipynb)
+- [satellite_ghrsst_l3s_1month_daynighttime_multi_sensor_southernocean.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/satellite_ghrsst_l3s_1month_daynighttime_multi_sensor_southernocean.ipynb)
 - [satellite_ghrsst_l3s_1month_daynighttime_single_sensor_australia.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/satellite_ghrsst_l3s_1month_daynighttime_single_sensor_australia.ipynb)
 - [satellite_ghrsst_l3s_1month_daynighttime_single_sensor_southernocean.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/satellite_ghrsst_l3s_1month_daynighttime_single_sensor_southernocean.ipynb)
 - [satellite_ghrsst_l3s_1month_daytime_multi_sensor_australia.ipynb](https://githubtocolab.com/aodn/aodn_cloud_optimised/blob/main/notebooks/satellite_ghrsst_l3s_1month_daytime_multi_sensor_australia.ipynb)

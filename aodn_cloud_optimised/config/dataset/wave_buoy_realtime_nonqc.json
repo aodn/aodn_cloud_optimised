@@ -250,54 +250,12 @@
       "units": "Degrees",
       "valid_max": 360.0,
       "valid_min": 0.0
-    },
-    "FREQUENCY": {
-      "type": "float",
-      "units": "Hz",
-      "long_name": "frequency",
-      "valid_min": 0.029999999329447746,
-      "valid_max": 0.800000011920929
-    },
-    "A1": {
-      "type": "float",
-      "long_name": "first term of the Fourier cosine series",
-      "units": "1",
-      "valid_min": -1.0,
-      "valid_max": 1.0
-    },
-    "B1": {
-      "type": "float",
-      "long_name": "first term of the Fourier sine series",
-      "units": "1",
-      "valid_min": -1.0,
-      "valid_max": 1.0
-    },
-    "A2": {
-      "type": "float",
-      "long_name": "second term of the Fourier cosine series",
-      "units": "1",
-      "valid_min": -1.0,
-      "valid_max": 1.0
-    },
-    "B2": {
-      "type": "float",
-      "long_name": "second term of the Fourier sine series",
-      "units": "1",
-      "valid_min": -1.0,
-      "valid_max": 1.0
-    },
-    "ENERGY": {
-      "type": "float",
-      "long_name": "spectral energy density",
-      "units": "m2 Hz",
-      "valid_min": 0.0,
-      "valid_max": 2000000.0
     }
   },
   "aws_opendata_registry": {
     "Name": "Wave buoys observations - Real time",
     "Description": "Buoys provide integral wave parameters. Buoy data from the following organisations contribute to the National Wave Archive: Manly Hydraulics Laboratory (part of the NSW Department of Planning and Environment (DPE), which has assumed function of the former NSW Office of Environment and Heritage (OEH)); Bureau of Meteorology; Western Australia Department of Transport (DOT); the Queensland Department of Environment and Science (DES); the Integrated Marine Observing System (IMOS); Gippsland Ports; the NSW Nearshore Wave Data Program from the NSW Department of Planning and Environment (DPE); the University of Western Australia (UWA); Deakin University, Pilbara Ports Authority and Flinders University and South Australian Research and Development Institute (SARDI). \n\nThe data from MHL, BOM, DOT, DES, Gippsland Ports and Pilbara Ports Authority, is gathered by the Waverider system developed by the Dutch company, Datawell. Some older wave data were collected using non-directional Waverider buoys. As technology advanced and directional measuring capabilities were developed in wave buoys, wave buoy networks were gradually upgraded to directional Waverider buoys. Therefore, some older datasets do not have directional information whereas newer datasets have directional information.\n\nThe data from IMOS, the NSW Nearshore Wave Data Program, DPE, UWA, Deakin, Flinders University and SARDI comes from Spotter Wave Buoys, developed by Sofar Ocean Technologies, which collect data similarly to the Waverider system.\n\nBOM, DES, DOT, MHL, IMOS (some) and Gippsland Ports - The wave buoy data is issued in GTS bulletins (which are only available for 24 hours) : IOWK01 (in BUFR format) and SWWE01 (CREX format). The data is collated by the Bureau into a CSV file (containing the last 24 hours of observations) which is updated every hour, at 5 minutes past the hour. This data is provided via WFS to the AODN.\nNote - The Maria Island buoy is currently undergoing repairs, so data is unavailable, we will update when resolved (May 2024).\n\nIMOS (some), DPE, UWA, Deakin, Flinders University + SARDI - The data is updated every hour, at 40 minutes past the hour.\n\nPilbara Ports Authority - The data is uploaded every hour, at 30 minutes past the hour.",
-    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/eng/catalog.search#/metadata/b299cdcd-3dee-48aa-abdd-e0fcdbb9cadc",
+    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/b299cdcd-3dee-48aa-abdd-e0fcdbb9cadc",
     "Contact": "info@aodn.org.au",
     "ManagedBy": "AODN",
     "UpdateFrequency": "As Needed",
@@ -348,109 +306,103 @@
         "memory_limit": "28GB"
       }
     },
-    "batch_size": 300,
+    "prefect": {
+      "job_variables": {
+        "env.PREFECT_TASK_RUNNER_THREAD_POOL_MAX_WORKERS": 1
+      }
+    },
+    "s3_fs_common_opts": {
+      "default_cache_type": "readahead"
+    },
+    "batch_size": 5000,
     "cluster": {
       "mode": "coiled",
       "restart_every_path": false
     },
     "paths": [
       {
-        "s3_uri": "s3://imos-data/Department_of_Transport-Western_Australia/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/Department_of_Transport-Western_Australia/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/Bureau_of_Meteorology/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/Bureau_of_Meteorology/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/Deakin_University/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/Deakin_University/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/Department_of_Environment_and_Science-Queensland/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/Department_of_Environment_and_Science-Queensland/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/Department_of_Planning_and_Environment-New_South_Wales/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/Department_of_Planning_and_Environment-New_South_Wales/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/Department_of_Planning_and_Environment-New_South_Wales/Manly_Hydraulics_Laboratory/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/Department_of_Planning_and_Environment-New_South_Wales/Manly_Hydraulics_Laboratory/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/Pilbara_Ports_Authority/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/Pilbara_Ports_Authority/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/Gippsland-Ports-Victoria/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/Gippsland-Ports-Victoria/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/Flinders_University/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/Flinders_University/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/IMOS/COASTAL-WAVE-BUOYS/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/IMOS/COASTAL-WAVE-BUOYS/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/UWA/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/UWA/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/IMOS/ANMN/Wave_Buoys/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/IMOS/ANMN/Wave_Buoys/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/IMOS/ANMN/Deep_Water_Waves/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/IMOS/ANMN/Deep_Water_Waves/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       },
       {
-        "s3_uri": "s3://imos-data/Department_for_Environment_and_Water-South_Australia/WAVE-BUOYS/REALTIME/",
+        "s3_uri": "s3://imos-data/Department_for_Environment_and_Water-South_Australia/WAVE-BUOYS/REALTIME/WAVE-PARAMETERS/",
         "filter": [
-          ".*\\.nc$"
-        ],
-        "year_range": []
+          ".*/(202[4-9]|20[3-9][0-9])/.*\\.nc$"
+        ]
       }
     ],
     "clear_existing_data": false,

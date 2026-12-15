@@ -133,7 +133,7 @@
   "aws_opendata_registry": {
     "Name": "Satellite - Ocean Colour - Bio-Optical Database - suspended matter",
     "Description": "Total suspended particulate material (SPM) concentrations from the Bio-Optical Database of Australian Waters (BODBAW) programme. Data collected at discrete depth profiles across multiple field campaigns around Australia. Variables include total SPM, inorganic SPM fraction, and organic SPM fraction.",
-    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/eng/catalog.search#/metadata/97b9fe73-ee44-437f-b2ae-5b8613f81042",
+    "Documentation": "https://catalogue-imos.aodn.org.au/geonetwork/srv/api/records/97b9fe73-ee44-437f-b2ae-5b8613f81042",
     "Contact": "info@aodn.org.au",
     "ManagedBy": "AODN",
     "UpdateFrequency": "As Needed",
