@@ -130,6 +130,10 @@
     },
     "l2p_flags": {
       "type": "float32",
+      "encoding": {
+        "dtype": "int16",
+        "_FillValue": -32768
+      },
       "dims": [
         "time",
         "lat",
@@ -203,6 +207,10 @@
     },
     "MHW_category": {
       "type": "float32",
+      "encoding": {
+        "dtype": "int8",
+        "_FillValue": -128
+      },
       "dims": [
         "time",
         "lat",
@@ -224,6 +232,10 @@
     },
     "MCS_category": {
       "type": "float32",
+      "encoding": {
+        "dtype": "int8",
+        "_FillValue": -128
+      },
       "dims": [
         "time",
         "lat",
@@ -245,6 +257,10 @@
     },
     "extremes": {
       "type": "float32",
+      "encoding": {
+        "dtype": "int8",
+        "_FillValue": -128
+      },
       "dims": [
         "time",
         "lat",
@@ -265,6 +281,10 @@
     },
     "mhwc": {
       "type": "float32",
+      "encoding": {
+        "dtype": "int16",
+        "_FillValue": -128
+      },
       "dims": [
         "time",
         "lat",
@@ -279,6 +299,10 @@
     },
     "mcsc": {
       "type": "float32",
+      "encoding": {
+        "dtype": "int16",
+        "_FillValue": -128
+      },
       "dims": [
         "time",
         "lat",
@@ -307,6 +331,10 @@
     },
     "dhdc": {
       "type": "float32",
+      "encoding": {
+        "dtype": "int16",
+        "_FillValue": -32768
+      },
       "dims": [
         "time",
         "lat",
@@ -335,6 +363,10 @@
     },
     "dhdc_mosaic": {
       "type": "float32",
+      "encoding": {
+        "dtype": "int16",
+        "_FillValue": -32768
+      },
       "dims": [
         "time",
         "lat",

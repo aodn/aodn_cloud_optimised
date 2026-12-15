@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 import s3fs
 import xarray as xr
+import zarr
 from moto import mock_aws
 from moto.moto_server.threaded_moto_server import ThreadedMotoServer
 
@@ -216,6 +217,41 @@ class TestGenericZarrHandler(unittest.TestCase):
             decimal=3,
             err_msg="Maximum value in UCUR is not as expected.",
         )
+
+    def test_zarr_schema_encoding_keeps_integer_dtype(self):
+        dataset_config = load_dataset_config(DATASET_CONFIG_NC_ACORN_JSON)
+        int_vars = ["UCUR_quality_control", "VCUR_quality_control"]
+        for var in int_vars:
+            dataset_config["schema"][var]["encoding"] = {
+                "dtype": "int8",
+                "_FillValue": -99,
+            }
+
+        handler = GenericHandler(
+            optimised_bucket_name=self.BUCKET_OPTIMISED_NAME,
+            root_prefix_cloud_optimised_path=self.ROOT_PREFIX_CLOUD_OPTIMISED_PATH_NO_CLUSTER,
+            dataset_config=dataset_config,
+            s3_client_opts_common=self.s3_client_opts_common,
+            s3_fs_common_session=self.s3_fs,
+        )
+
+        nc_obj_ls = s3_ls("imos-data", "acorn")
+        # 1st pass creates the store and appends; 2nd pass overwrites regions
+        handler.to_cloud_optimised(nc_obj_ls)
+        handler.to_cloud_optimised(nc_obj_ls)
+
+        dname = f"s3://{self.BUCKET_OPTIMISED_NAME}/{self.ROOT_PREFIX_CLOUD_OPTIMISED_PATH_NO_CLUSTER}/{dataset_config['dataset_name']}.zarr/"
+        store = zarr.open_consolidated(self.s3_fs.get_mapper(dname), mode="r")
+        ds = xr.open_zarr(self.s3_fs.get_mapper(dname), consolidated=True)
+        ds_src = xr.open_mfdataset(TEST_FILE_NC_ACORN, combine="by_coords")
+
+        for var in int_vars:
+            self.assertEqual(store[var].dtype, np.int8)
+            self.assertEqual(store[var].fill_value, -99)
+            self.assertNotIn("encoding", ds[var].attrs)
+            np.testing.assert_array_equal(ds[var].values, ds_src[var].values)
+
+        self.assertEqual(store["UCUR"].dtype, np.float32)
 
 
 if __name__ == "__main__":

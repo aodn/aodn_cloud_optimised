@@ -525,7 +525,7 @@ def preprocess_xarray(ds, dataset_config):
             # Preserve variable attributes defined in the schema.
             # Exclude orchestration keys which are not CF metadata.
             for attr_key, attr_val in var_required[variable_name].items():
-                if attr_key not in {"type", "dims", "dimensions"}:
+                if attr_key not in {"type", "dims", "dimensions", "encoding"}:
                     ds[variable_name].attrs[attr_key] = attr_val
 
         # if variable already exists
@@ -956,7 +956,7 @@ class GenericHandler(CommonHandler):
         schema : dict
             A dictionary where keys are variable names and values are dictionaries of metadata.
         """
-        non_attributes = {"drop_var", "type"}
+        non_attributes = {"drop_var", "type", "encoding"}
 
         preserve_attributes = {
             "_ARRAY_DIMENSIONS",
@@ -973,7 +973,9 @@ class GenericHandler(CommonHandler):
                 current_attrs = dict(var_array.attrs)
 
                 # type check (schema vs actual Zarr array dtype)
-                declared_type = attrs.get("type")
+                declared_type = attrs.get("encoding", {}).get("dtype") or attrs.get(
+                    "type"
+                )
                 actual_dtype = str(var_array.dtype)
 
                 if declared_type and declared_type != actual_dtype:
@@ -2642,6 +2644,8 @@ class GenericHandler(CommonHandler):
         for var in ds.variables:
             ds[var].encoding.pop("chunks", None)
 
+        ds = self._apply_schema_encoding(ds)
+
         # Write the dataset to Zarr
         if prefix_exists(
             self.cloud_optimised_output_path, s3_client_opts=self.s3_client_opts_output
@@ -2721,6 +2725,28 @@ class GenericHandler(CommonHandler):
         # First time writing the dataset
         else:
             self._write_new_zarr_store(ds)
+
+    def _apply_schema_encoding(self, ds):
+        """Sets on-disk dtype and _FillValue from the schema ``encoding`` key.
+
+        Data is decoded to float with NaN on read (mask_and_scale=True), so integer
+        variables cannot be cast back with ``astype``. Instead, the integer dtype and
+        fill value are set as xarray encoding so NaN is written as ``_FillValue``.
+        Only the first write uses it; appends and region writes reuse the store's encoding.
+        """
+        for var_name, var_schema in self.dataset_config["schema"].items():
+            encoding = var_schema.get("encoding")
+            if not encoding or var_name not in ds.variables:
+                continue
+
+            dtype = np.dtype(encoding["dtype"])
+            ds[var_name].attrs.pop("_FillValue", None)
+            ds[var_name].attrs.pop("missing_value", None)
+            ds[var_name].encoding.pop("missing_value", None)
+            ds[var_name].encoding["dtype"] = dtype
+            ds[var_name].encoding["_FillValue"] = dtype.type(encoding["_FillValue"])
+
+        return ds
 
     def _write_new_zarr_store(self, ds):
         """Writes the dataset to a new Zarr store (mode='w').

@@ -802,6 +802,37 @@ Creating the Schema
 See :ref:`creating_the_schema` section above. As for Parquet...
 
 
+Storing integer variables
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Input NetCDF files are opened with ``mask_and_scale=True``, so integer variables with a ``_FillValue``
+(e.g. flags, categories, counts) are decoded to floats with ``NaN`` for missing values. Setting
+``"type"`` to an integer would corrupt the ``NaN`` values, and a generated schema type of ``"float"``
+is written as ``float64``.
+
+To keep such variables as integers in the Zarr store, keep a float ``"type"`` and add an ``"encoding"``
+block with the on-disk integer ``dtype`` and ``_FillValue`` (ideally the same as the source NetCDF):
+
+.. code:: json
+
+       "MHW_category": {
+         "type": "float32",
+         "encoding": {
+           "dtype": "int8",
+           "_FillValue": -128
+         },
+         "dims": ["time", "lat", "lon"]
+       },
+
+``NaN`` is written as ``_FillValue``. Readers using ``xarray.open_zarr`` still get ``float32`` with
+``NaN``; use ``mask_and_scale=False`` to get the raw integers.
+
+.. note::
+   The encoding is only applied when the Zarr store is created. Appends and region writes reuse the
+   dtype of the existing store, so changing ``encoding`` on an existing dataset requires a full
+   reprocessing with ``clear_existing_data`` set to ``true``.
+
+
 Global Attributes to drop and set
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

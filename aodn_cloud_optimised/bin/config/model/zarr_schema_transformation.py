@@ -87,6 +87,65 @@ class ZarrSchemaTransformation(pydantic.BaseModel):
         return self
 
     @pydantic.model_validator(mode="after")
+    def validate_variable_encoding(self):
+        """Validate optional per-variable ``encoding`` used to store data as integers on disk."""
+        allowed_keys = {"dtype", "_FillValue"}
+        for var_name, var_schema in self.dataset_schema.items():
+            if not isinstance(var_schema, dict) or "encoding" not in var_schema:
+                continue
+
+            encoding = var_schema["encoding"]
+            if not isinstance(encoding, dict):
+                raise ValueError(
+                    f"'encoding' for variable '{var_name}' must be a dict."
+                )
+
+            invalid_keys = set(encoding) - allowed_keys
+            if invalid_keys:
+                raise ValueError(
+                    f"Invalid 'encoding' keys for variable '{var_name}': {sorted(invalid_keys)}. "
+                    f"Only {sorted(allowed_keys)} are allowed."
+                )
+
+            missing_keys = allowed_keys - set(encoding)
+            if missing_keys:
+                raise ValueError(
+                    f"'encoding' for variable '{var_name}' is missing required keys: {sorted(missing_keys)}."
+                )
+
+            try:
+                dtype = np.dtype(encoding["dtype"])
+            except TypeError as e:
+                raise ValueError(
+                    f"'encoding.dtype' for variable '{var_name}' is not a valid NumPy dtype: {encoding['dtype']}"
+                ) from e
+
+            if dtype.kind not in "iu":
+                raise ValueError(
+                    f"'encoding.dtype' for variable '{var_name}' must be an integer dtype, got '{dtype}'."
+                )
+
+            fill_value = encoding["_FillValue"]
+            if isinstance(fill_value, bool) or not isinstance(fill_value, int):
+                raise ValueError(
+                    f"'encoding._FillValue' for variable '{var_name}' must be an integer, got {fill_value!r}."
+                )
+
+            info = np.iinfo(dtype)
+            if not info.min <= fill_value <= info.max:
+                raise ValueError(
+                    f"'encoding._FillValue' {fill_value} for variable '{var_name}' is out of range for {dtype} "
+                    f"[{info.min}, {info.max}]."
+                )
+
+            if "_FillValue" in var_schema:
+                raise ValueError(
+                    f"Variable '{var_name}' defines '_FillValue' both as an attribute and in 'encoding'. "
+                    "Keep it only in 'encoding'."
+                )
+        return self
+
+    @pydantic.model_validator(mode="after")
     def validate_vars_incompatible_with_region(self):
         if self.vars_incompatible_with_region:
             missing = [
