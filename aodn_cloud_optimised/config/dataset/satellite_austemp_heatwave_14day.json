@@ -83,7 +83,7 @@
       "axis": "T"
     },
     "lat": {
-      "type": "float",
+      "type": "float32",
       "standard_name": "latitude",
       "long_name": "latitude",
       "units": "degrees_north",
@@ -92,7 +92,7 @@
       "valid_max": -8.0
     },
     "lon": {
-      "type": "float",
+      "type": "float32",
       "standard_name": "longitude",
       "long_name": "longitude",
       "units": "degrees_east",
@@ -101,7 +101,7 @@
       "valid_max": 174.0
     },
     "sst": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -115,7 +115,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc"
     },
     "ssta": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -129,7 +129,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "l2p_flags": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -160,7 +160,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "sst_mosaic": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -174,7 +174,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "ssta_mosaic": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -188,7 +188,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "mosaic_age": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -202,7 +202,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "MHW_category": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -223,7 +223,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "MCS_category": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -244,7 +244,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "extremes": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -264,7 +264,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "mhwc": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -278,7 +278,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "mcsc": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -292,7 +292,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "dhd": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -306,7 +306,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "dhdc": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -320,7 +320,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "dhd_mosaic": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -334,7 +334,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "dhdc_mosaic": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
