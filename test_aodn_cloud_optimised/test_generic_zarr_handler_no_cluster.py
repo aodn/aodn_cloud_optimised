@@ -236,11 +236,17 @@ class TestGenericZarrHandler(unittest.TestCase):
         )
 
         nc_obj_ls = s3_ls("imos-data", "acorn")
-        # 1st pass creates the store and appends; 2nd pass overwrites regions
-        handler.to_cloud_optimised(nc_obj_ls)
         handler.to_cloud_optimised(nc_obj_ls)
 
         dname = f"s3://{self.BUCKET_OPTIMISED_NAME}/{self.ROOT_PREFIX_CLOUD_OPTIMISED_PATH_NO_CLUSTER}/{dataset_config['dataset_name']}.zarr/"
+        # Swap fill and finite values so the region-overwrite pass must restore both
+        group = zarr.open_group(self.s3_fs.get_mapper(dname), mode="r+")
+        for var in int_vars:
+            stored = group[var][:]
+            group[var][:] = np.where(stored == -99, 1, -99)
+
+        handler.to_cloud_optimised(nc_obj_ls)
+
         store = zarr.open_consolidated(self.s3_fs.get_mapper(dname), mode="r")
         ds = xr.open_zarr(self.s3_fs.get_mapper(dname), consolidated=True)
         ds_src = xr.open_mfdataset(TEST_FILE_NC_ACORN, combine="by_coords")
@@ -252,6 +258,23 @@ class TestGenericZarrHandler(unittest.TestCase):
             np.testing.assert_array_equal(ds[var].values, ds_src[var].values)
 
         self.assertEqual(store["UCUR"].dtype, np.float32)
+
+    def test_zarr_skip_cftime_decode_keeps_non_time_reference_units(self):
+        dataset_config = load_dataset_config(DATASET_CONFIG_NC_ACORN_JSON)
+        dataset_config["schema_transformation"]["skip_cftime_decode"] = ["UCUR"]
+
+        handler = GenericHandler(
+            optimised_bucket_name=self.BUCKET_OPTIMISED_NAME,
+            root_prefix_cloud_optimised_path=self.ROOT_PREFIX_CLOUD_OPTIMISED_PATH_NO_CLUSTER,
+            dataset_config=dataset_config,
+            s3_client_opts_common=self.s3_client_opts_common,
+            s3_fs_common_session=self.s3_fs,
+        )
+        handler.to_cloud_optimised(s3_ls("imos-data", "acorn"))
+
+        dname = f"s3://{self.BUCKET_OPTIMISED_NAME}/{self.ROOT_PREFIX_CLOUD_OPTIMISED_PATH_NO_CLUSTER}/{dataset_config['dataset_name']}.zarr/"
+        store = zarr.open_consolidated(self.s3_fs.get_mapper(dname), mode="r")
+        self.assertEqual(store["UCUR"].attrs.get("units"), "m s-1")
 
 
 if __name__ == "__main__":

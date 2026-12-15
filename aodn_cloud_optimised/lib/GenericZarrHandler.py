@@ -2443,18 +2443,24 @@ class GenericHandler(CommonHandler):
 
         # Clean up attributes for skip_cftime_decode variables
         # These variables stay as numeric, so they shouldn't have CF time encoding attributes
-        # that would conflict when xarray tries to CF-encode them for zarr
+        # that would conflict when xarray tries to CF-encode them for zarr.
+        # Plain duration units (e.g. "days") are kept as they describe the stored numeric values;
+        # only time-reference units ("<unit> since <epoch>") and calendar are removed.
         if skip_vars:
             for var_name in skip_vars:
                 if var_name in ds:
                     # Remove CF time attributes that conflict during zarr encoding
                     for attr_key in ["units", "calendar"]:
-                        if attr_key in ds[var_name].attrs:
-                            del ds[var_name].attrs[attr_key]
-                            self.logger.debug(
-                                f"{self.uuid_log}: Removed '{attr_key}' from {var_name} "
-                                "(variable stored as numeric, not CF time)"
-                            )
+                        attr_value = ds[var_name].attrs.get(attr_key)
+                        if attr_value is None:
+                            continue
+                        if attr_key == "units" and " since " not in str(attr_value):
+                            continue
+                        del ds[var_name].attrs[attr_key]
+                        self.logger.debug(
+                            f"{self.uuid_log}: Removed '{attr_key}' from {var_name} "
+                            "(variable stored as numeric, not CF time)"
+                        )
 
         dataset_sort_by = self.dataset_config["schema_transformation"].get(
             "dataset_sort_by", None
