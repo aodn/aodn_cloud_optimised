@@ -1,6 +1,7 @@
 {
   "dataset_name": "vessel_xbt_delayed_qc",
   "logger_name": "vessel_xbt_delayed_qc",
+  "handler_class": "VesselXbtDelayedQcHandler",
   "cloud_optimised_format": "parquet",
   "metadata_uuid": "911f6b96-fa33-4621-9d8c-4d1cc14d94d0",
   "schema_transformation": {
