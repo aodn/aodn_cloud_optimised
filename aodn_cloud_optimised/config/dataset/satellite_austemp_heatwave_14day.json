@@ -24,8 +24,8 @@
     "raise_error": false,
     "coiled_cluster_options": {
       "n_workers": [
-        1,
-        50
+        50,
+        100
       ],
       "scheduler_vm_types": "m7i-flex.large",
       "worker_vm_types": "m7i-flex.2xlarge",
