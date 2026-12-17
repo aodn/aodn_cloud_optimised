@@ -243,6 +243,39 @@ class TestDatasetConfigCustomValidators(unittest.TestCase):
         with self.assertRaises(pydantic.ValidationError):
             DatasetConfig.model_validate(data)
 
+    def test_zarr_variable_encoding_valid(self):
+        data = copy.deepcopy(_MINIMAL_ZARR_DATA)
+        data["schema"]["CAT"] = {
+            "type": "float32",
+            "encoding": {"dtype": "int8", "_FillValue": -128},
+        }
+        DatasetConfig.model_validate(data)
+
+    def test_zarr_variable_encoding_invalid_raises(self):
+        invalid_encodings = [
+            {"dtype": "float32", "_FillValue": -128},
+            {"dtype": "int8", "_FillValue": 999},
+            {"dtype": "int8", "_FillValue": 1.5},
+            {"dtype": "int8"},
+            {"dtype": "int8", "_FillValue": -1, "scale_factor": 1},
+        ]
+        for encoding in invalid_encodings:
+            with self.subTest(encoding=encoding):
+                data = copy.deepcopy(_MINIMAL_ZARR_DATA)
+                data["schema"]["CAT"] = {"type": "float32", "encoding": encoding}
+                with self.assertRaises(pydantic.ValidationError):
+                    DatasetConfig.model_validate(data)
+
+    def test_zarr_variable_encoding_with_fillvalue_attr_raises(self):
+        data = copy.deepcopy(_MINIMAL_ZARR_DATA)
+        data["schema"]["CAT"] = {
+            "type": "float32",
+            "_FillValue": -128,
+            "encoding": {"dtype": "int8", "_FillValue": -128},
+        }
+        with self.assertRaises(pydantic.ValidationError):
+            DatasetConfig.model_validate(data)
+
     def test_zarr_schema_transformation_none_skips_zarr_validation(self):
         """None schema_transformation is valid for zarr and skips ZarrSchemaTransformation checks."""
         data = copy.deepcopy(_MINIMAL_ZARR_DATA)

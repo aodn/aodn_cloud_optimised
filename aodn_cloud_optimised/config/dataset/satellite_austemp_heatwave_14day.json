@@ -24,8 +24,8 @@
     "raise_error": false,
     "coiled_cluster_options": {
       "n_workers": [
-        1,
-        50
+        50,
+        100
       ],
       "scheduler_vm_types": "m7i-flex.large",
       "worker_vm_types": "m7i-flex.2xlarge",
@@ -36,25 +36,25 @@
         "memory_limit": "28GB"
       }
     },
-    "batch_size": 30
+    "batch_size": 35
   },
   "metadata_uuid": "2ffccdad-1197-4e41-b412-a9033517cfb2",
   "schema_transformation": {
     "dimensions": {
       "time": {
         "name": "time",
-        "chunk": 5,
+        "chunk": 7,
         "rechunk": false,
         "append_dim": true
       },
       "latitude": {
         "name": "lat",
-        "chunk": 1000,
+        "chunk": 500,
         "size": 0
       },
       "longitude": {
         "name": "lon",
-        "chunk": 1300,
+        "chunk": 650,
         "size": 0
       }
     },
@@ -62,6 +62,13 @@
     "vars_incompatible_with_region": [
       "lat",
       "lon"
+    ],
+    "skip_cftime_decode": [
+      "mosaic_age",
+      "mhwc",
+      "mcsc",
+      "dhdc",
+      "dhdc_mosaic"
     ],
     "global_attributes": {
       "delete": [],
@@ -76,7 +83,7 @@
       "axis": "T"
     },
     "lat": {
-      "type": "float",
+      "type": "float32",
       "standard_name": "latitude",
       "long_name": "latitude",
       "units": "degrees_north",
@@ -85,7 +92,7 @@
       "valid_max": -8.0
     },
     "lon": {
-      "type": "float",
+      "type": "float32",
       "standard_name": "longitude",
       "long_name": "longitude",
       "units": "degrees_east",
@@ -94,7 +101,7 @@
       "valid_max": 174.0
     },
     "sst": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -108,7 +115,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc"
     },
     "ssta": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -122,7 +129,11 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "l2p_flags": {
-      "type": "float",
+      "type": "float32",
+      "encoding": {
+        "dtype": "int16",
+        "_FillValue": -32768
+      },
       "dims": [
         "time",
         "lat",
@@ -153,7 +164,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "sst_mosaic": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -167,7 +178,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "ssta_mosaic": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -181,30 +192,34 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "mosaic_age": {
-      "type": "int32",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
         "lon"
       ],
+      "units": "days",
       "long_name": "mosaic age",
-      "valid_min": 0.0,
-      "valid_max": 14.0,
+      "valid_min": 0,
+      "valid_max": 14,
       "comment": "Age of SST mosaic data at each grid cell",
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "MHW_category": {
-      "type": "float",
+      "type": "float32",
+      "encoding": {
+        "dtype": "int8",
+        "_FillValue": -128
+      },
       "dims": [
         "time",
         "lat",
         "lon"
       ],
-      "least_significant_digit": 3,
-      "long_name": "Marine Heat Wave Category",
+      "long_name": "Marine Heat Wave Category (14-day SST mosaic)",
       "valid_min": 0,
       "valid_max": 4,
-      "comment": "Marine heat wave category defined as per Hobday et al., 2018",
+      "comment": "Marine heat wave category defined as per Hobday et al. (2016, 2018), calculated from the 14-day SST mosaic against the daily SSTAARS 90th and 50th percentile SST. An event is initiated after five consecutive days with SST above the 90th percentile and continues through up to two consecutive days with SST at or below the 90th percentile or no data; it ends on the third such day. A positive category is reported only on days when SST exceeds the 90th percentile during an active event. Value 0 indicates SST not above the 90th percentile on this day or no active event; use mhwc > 0 to identify an active event.",
       "flag_meanings": "none moderate strong severe extreme",
       "flag_values": [
         0,
@@ -216,16 +231,20 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "MCS_category": {
-      "type": "float",
+      "type": "float32",
+      "encoding": {
+        "dtype": "int8",
+        "_FillValue": -128
+      },
       "dims": [
         "time",
         "lat",
         "lon"
       ],
-      "long_name": "Marine Cold Spell Category",
+      "long_name": "Marine Cold Spell Category (14-day SST mosaic)",
       "valid_min": 0,
       "valid_max": 4,
-      "comment": "Marine cold spell category defined as per Hobday et al., 2018",
+      "comment": "Marine cold spell category defined as per Hobday et al. (2016, 2018), calculated from the 14-day SST mosaic against the daily SSTAARS 10th and 50th percentile SST. An event is initiated after five consecutive days with SST below the 10th percentile and continues through up to two consecutive days with SST at or above the 10th percentile or no data; it ends on the third such day. A positive category is reported only on days when SST is below the 10th percentile during an active event. Value 0 indicates SST not below the 10th percentile on this day or no active event; use mcsc > 0 to identify an active event.",
       "flag_meanings": "none moderate strong severe extreme",
       "flag_values": [
         0,
@@ -236,50 +255,68 @@
       ],
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
-    "MHW_category_mosaic": {
-      "type": "float",
+    "extremes": {
+      "type": "float32",
+      "encoding": {
+        "dtype": "int8",
+        "_FillValue": -128
+      },
       "dims": [
         "time",
         "lat",
         "lon"
       ],
-      "long_name": "Mosaic Marine Heat Wave Category",
-      "valid_min": 0,
-      "valid_max": 4,
-      "comment": "Marine heat wave category defined as per Hobday et al., 2018 for 14 day SST Mosaic",
-      "flag_meanings": "none moderate strong severe extreme",
+      "long_name": "SST State Relative to Climatological Percentiles",
+      "valid_min": -1,
+      "valid_max": 2,
+      "comment": "State of the 14-day SST mosaic relative to the daily SSTAARS climatological percentiles, independent of event activation. Value -1 indicates SST below the 10th percentile, 0 SST from the 10th to the 90th percentile inclusive, 1 SST above the 90th percentile and 2 no data.",
+      "flag_meanings": "SST_below_10th_percentile between_10th_and_90th_percentiles SST_above_90th_percentile no_data",
       "flag_values": [
+        -1,
         0,
         1,
-        2,
-        3,
-        4
+        2
       ],
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
-    "MCS_category_mosaic": {
-      "type": "float",
+    "mhwc": {
+      "type": "float32",
+      "encoding": {
+        "dtype": "int16",
+        "_FillValue": -128
+      },
       "dims": [
         "time",
         "lat",
         "lon"
       ],
-      "long_name": "Mosaic Marine Cold Spell Category",
+      "long_name": "Marine Heat Wave Duration",
+      "units": "days",
       "valid_min": 0,
-      "valid_max": 4,
-      "comment": "Marine cold spell category defined as per Hobday et al., 2018 for 14 day SST Mosaic",
-      "flag_meanings": "none moderate strong severe extreme",
-      "flag_values": [
-        0,
-        1,
-        2,
-        3,
-        4
+      "valid_max": 32767,
+      "comment": "Number of days since the current marine heatwave event was initiated, including the four qualifying days before the initiation day: the counter starts at 5 on the fifth consecutive day above the 90th percentile and includes gap days. Value 0 indicates no active marine heatwave. Cells with no 14-day mosaic SST are set to the fill value.",
+      "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
+    },
+    "mcsc": {
+      "type": "float32",
+      "encoding": {
+        "dtype": "int16",
+        "_FillValue": -128
+      },
+      "dims": [
+        "time",
+        "lat",
+        "lon"
       ],
+      "long_name": "Marine Cold Spell Duration",
+      "units": "days",
+      "valid_min": 0,
+      "valid_max": 32767,
+      "comment": "Number of days since the current marine cold spell was initiated, including the four qualifying days before the initiation day: the counter starts at 5 on the fifth consecutive day below the 10th percentile and includes gap days. Value 0 indicates no active marine cold spell. Cells with no 14-day mosaic SST are set to the fill value.",
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "dhd": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -293,12 +330,17 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "dhdc": {
-      "type": "int32",
+      "type": "float32",
+      "encoding": {
+        "dtype": "int16",
+        "_FillValue": -32768
+      },
       "dims": [
         "time",
         "lat",
         "lon"
       ],
+      "units": "days",
       "valid_min": 0,
       "valid_max": 600,
       "long_name": "Degree-Heating Days Counts",
@@ -306,7 +348,7 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "dhd_mosaic": {
-      "type": "float",
+      "type": "float32",
       "dims": [
         "time",
         "lat",
@@ -320,12 +362,17 @@
       "source": "20260101152000-ABOM-L3S_GHRSST-SSTskin-MultiSensor-1d_night.nc, SSTAARS_daily_fit_001.nc"
     },
     "dhdc_mosaic": {
-      "type": "int32",
+      "type": "float32",
+      "encoding": {
+        "dtype": "int16",
+        "_FillValue": -32768
+      },
       "dims": [
         "time",
         "lat",
         "lon"
       ],
+      "units": "days",
       "valid_min": 0,
       "valid_max": 600,
       "long_name": "Mosaic Degree-Heating Days Counts (14-Day SST mosaic, SSTAARS SSTA)",

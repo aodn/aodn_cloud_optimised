@@ -545,6 +545,7 @@ class TestGridSizeMismatchHandling:
 
         handler.logger = get_logger("test_grid_mismatch")
         handler._find_duplicated_values = MagicMock()
+        handler._apply_schema_encoding = MagicMock(side_effect=lambda ds: ds)
 
         # New batch: 80×80 grid
         ds_new = self._make_ds(lat_size=80, lon_size=80)
