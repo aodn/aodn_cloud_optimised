@@ -253,6 +253,22 @@
           "units": "1",
           "long_name": "Spatial partition polygon"
         }
+      },
+      "QC_accept_code_flag_meanings": {
+        "source": "@variable_attribute:QC_accept_code.flag_meanings",
+        "schema": {
+          "type": "string",
+          "units": "1",
+          "_FillValue": ""
+        }
+      },
+      "QC_reject_code_flag_meanings": {
+        "source": "@variable_attribute:QC_reject_code.flag_meanings",
+        "schema": {
+          "type": "string",
+          "units": "1",
+          "_FillValue": ""
+        }
       }
     },
     "partitioning": [
