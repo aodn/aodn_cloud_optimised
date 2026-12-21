@@ -157,7 +157,7 @@
       "type": "double"
     },
     "satellite": {
-      "type": "double"
+      "type": "string"
     },
     "diag_id": {
       "type": "int32"
